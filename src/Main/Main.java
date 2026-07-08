@@ -4,6 +4,7 @@ import Classs.Votes;
 import Interface.Election;
 import Models.Candidate;
 import Models.Voter;
+import Utils.StringChecker;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -16,6 +17,8 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
         Election elc = new Classs.Election();
+        Votes vss = new Votes();
+
         System.out.println("===============Welcome to the Election Portal================");
 
 
@@ -30,8 +33,19 @@ public class Main {
                     System.out.println("====Registration Portal======");
                     System.out.print("User name : ");
                     String name = sc.next();
+                    if(StringChecker.checkString(name)){
+                        System.out.println("Name Cannot be empty");
+                        continue;
+                    }
+
                     System.out.print("Pass : ");
                     String pass = sc.next();
+                    if(StringChecker.checkString(pass)){
+                        System.out.println("Pass cannot be empty");
+                        continue;
+                    }
+
+
                     if(!name.equals(Main.admin_Name) || !(pass.equals(Main.admin_pass))) {
                         System.out.println("Invalid Credentials");
                         break;
@@ -48,25 +62,51 @@ public class Main {
                             System.out.println("===Fill the candidate reg form===");
                             System.out.print("Candidate Name : ");
                             String c_name = sc.next();
+                            if(StringChecker.checkString(c_name)){
+                                System.out.println("Pass cannot be empty");
+                                continue;
+                            }
+
                             System.out.print("Party Name : ");
                             String p_name = sc.next();
+                            if(StringChecker.checkString(p_name)){
+                                System.out.println("Pass cannot be empty");
+                                continue;
+                            }
+
                             System.out.print("Candidate Age : ");
                             int age = sc.nextInt();
+
                             Candidate can = new Candidate(c_name,p_name,age);
-                            if(elc.addCandidate(can)) System.out.println("Added Sucessfully");
-                            else System.out.println("Err Happended");
+                            if(elc.addCandidate(can)) {
+                                System.out.println("=========Added Sucessfully=========");
+
+                            }
+                            else {
+                                System.out.println("============= ERROR Happended !!=============");
+
+                            }
                             break;
+
 
                         case 2 :
                             System.out.println("===Fill the voter reg form===");
                             System.out.print("Candidate Name : ");
                             String v_name = sc.next();
+                            if(StringChecker.checkString(v_name)){
+                                System.out.println("Pass cannot be empty");
+                                continue;
+                            }
                             System.out.print("Voter Age : ");
                             int v_age = sc.nextInt();
                             Voter v = new Voter(v_name,v_age,1000+v_age);
-                            if(elc.addVoter(v)) System.out.println("Added Sucessfully !");
-                            else System.out.println("Err Happended");
-                            break;
+                            if(elc.addVoter(v)) {
+                                System.out.println("Added Sucessfully !");
+                                break;
+                            }
+                            else {
+                                System.out.println("Err Happended");
+                            }
 
                         case 3 :
                             break lab1;
@@ -74,10 +114,7 @@ public class Main {
                         default:
                             System.out.println("Enter a valid input");
 
-
                     }
-
-
 
                     }
 
@@ -105,14 +142,14 @@ public class Main {
                     }
                     can--;
                     Candidate elected = cd.get(can);
-                    Votes vss = new Votes();
+
                     vss.Vote(elected.getName(),v1_name);
                     System.out.println("Thank You for ur time !");
                     break;
 
                 case 3 :
-                    Votes vts = new Votes();
-                    vts.getResult();
+
+                    vss.getResult();
                     System.out.println("Thank You !!");
                     return;
 
